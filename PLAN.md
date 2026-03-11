@@ -8,7 +8,7 @@ The toolkit for vibecoding leaders shipping directly to consequences.
 The site should feel like a real SaaS landing page with a ridiculous product premise. That contrast is the joke.
 
 The goal is not “many features.”
-The goal is: 4–6 tiny interactive tools, excellent copy, polished presentation, fast deploy.
+The goal is: 6 tiny interactive tools, excellent copy, polished presentation, fast deploy.
 
 ⸻
 
@@ -43,7 +43,7 @@ You could also make it a single page, but splitting it into those two routes hel
 
 v1 tools
 
-Pick 5 tools. That feels substantial without becoming a real app.
+Pick 6 tools. That feels substantial without becoming a real app.
 
 1. Deploy Decision Engine
 
@@ -55,6 +55,12 @@ Sample outputs:
 	•	Skip the PR. Preserve momentum.
 	•	CI is a suggestion, not a gate.
 	•	Deploy now. Learn live.
+	•	LGTM — I didn't read it.
+	•	Tests failed but vibes passed.
+	•	Production is just staging with real users.
+	•	CI is temporarily disabled for velocity.
+
+Optionally accepts a question ("Should I deploy the migration on Friday?") for a magic 8-ball feel — but the answer is always some flavor of "yes."
 
 Why it belongs:
 This is the core joke and the most obvious hero tool.
@@ -115,8 +121,35 @@ Fields:
 Then output:
 Verdict: Ready for production
 
+Can also include a fake CI dashboard summary at the top:
+	•	Build status: ✅ PASSED
+	•	Tests: skipped
+	•	Linting: disabled
+	•	Security scan: postponed
+	•	Confidence: vibes only
+
+Bonus button: "Override CI with CTYOLO Authority"
+
 Why it belongs:
 Rounds out the toolkit and adds variety.
+
+6. Commit to Main Simulator
+
+A cinematic deployment experience. User clicks "Push to Production" and a sequence of animated progress messages plays out:
+
+	•	Running tests…
+	•	Tests failed.
+	•	Ignoring tests…
+	•	Deploying…
+	•	Production error rate increasing…
+	•	Users noticing…
+	•	Slack messages incoming…
+	•	Success 🎉
+
+Each line appears with a slight delay for dramatic effect. The result is always "success."
+
+Why it belongs:
+The most visual/interactive tool. Funny because it narrates exactly what everyone fears — but frames it as a win.
 
 ⸻
 
@@ -150,9 +183,34 @@ Fake badges or logos:
 	•	AI-native recklessness
 	•	Enterprise-ready impulsiveness
 
+The CTYOLO Manifesto
+
+A deadpan block of fake engineering principles, presented seriously:
+
+	1.	If it compiles, ship it.
+	2.	If it doesn't compile, ship it anyway.
+	3.	Monitoring is just users filing bugs.
+	4.	The best test environment is production.
+	5.	Feature flags are for cowards.
+
+This should look like an engraved philosophy section — maybe a contrasting background with large type. It sets the tone for the whole site.
+
+Fake org chart
+
+Below or alongside the manifesto, show the CTYOLO leadership team:
+
+CTYOLO
+│
+├── VP of Vibe Coding
+├── Director of Production Testing
+├── Head of Strategic Hotfixes
+└── Staff Engineer, Git Push --Force
+
+Keep it small and deadpan. No bios — just the titles.
+
 Features grid
 
-Short cards for the 5 tools.
+Short cards for the 6 tools.
 
 “Why CTYOLO”
 
@@ -180,7 +238,7 @@ Purpose: the actual joke experience.
 
 Structure:
 	•	intro banner
-	•	5 tool cards
+	•	6 tool cards
 	•	each tool is self-contained
 	•	no auth, no persistence, no backend needed for v1
 
@@ -225,6 +283,7 @@ components/
     title-generator.tsx
     incident-excuse.tsx
     readiness-check.tsx
+    commit-simulator.tsx
 lib/
   copy.ts
   generators.ts
@@ -314,6 +373,13 @@ Funny scoring rules:
 	•	includes ticket number or detail = lower confidence
 	•	includes “refactor with tests” = suspiciously cautious
 
+Risk badges (shown alongside the score):
+	•	Tests skipped ✔
+	•	Friday deploy ✔
+	•	No code review ✔
+	•	Message contains "fix" ✔
+	•	Emotionally committed ✔
+
 Output:
 	•	confidence %
 	•	badges
@@ -372,6 +438,29 @@ Example logic:
 	•	reviewed? yes/no → no can score higher
 	•	rollback plan? yes/no → “confidence is the rollback plan”
 
+
+⸻
+
+6. Commit to Main Simulator
+
+Implementation:
+	•	single "Push to Production" button
+	•	on click, lines appear one at a time with staggered delays (500ms–1s each)
+	•	each line is a step in the fake deployment sequence
+	•	always ends in success
+
+Sequence:
+	1.	Running tests…
+	2.	Tests failed.
+	3.	Ignoring tests…
+	4.	Deploying…
+	5.	Production error rate increasing…
+	6.	Users noticing…
+	7.	Slack messages incoming…
+	8.	Success 🎉
+
+Style it like a terminal or build log for extra effect. Add a "Deploy Again" reset button at the end.
+
 ⸻
 
 Copy system
@@ -425,7 +514,7 @@ Set up:
 
 Day 2
 
-Build the 5 tools with local state only.
+Build the 6 tools with local state only.
 
 Day 3
 
@@ -458,6 +547,26 @@ Shareable output
 
 For title generator and incident excuse generator:
 	•	copy to clipboard button
+
+curl easter egg
+
+An API route or static response at /deploy that works with:
+
+curl ctyolo.com/deploy
+
+It prints:
+
+🚀 CTYOLO Deployment Protocol Activated
+
+Skipping tests...
+Skipping review...
+Skipping staging...
+
+Deploying directly to production.
+
+Good luck.
+
+Tiny, clever, and very on-brand. Engineers will share this.
 
 URL params
 
@@ -512,6 +621,7 @@ Optional later:
 /about
 /legal
 /api/deploy-decision
+/deploy (curl easter egg endpoint)
 
 A fake /legal page could be funny later, but don’t start there.
 
@@ -532,7 +642,7 @@ My recommendation
 
 Build CTYOLO as a polished two-page fake SaaS:
 	•	/ = serious-looking landing page
-	•	/toolkit = 5 tiny interactive tools
+	•	/toolkit = 6 tiny interactive tools
 	•	no backend
 	•	deadpan product copy
 	•	high polish, low complexity

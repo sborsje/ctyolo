@@ -1,39 +1,31 @@
-import { DeployDecision } from "@/components/ctyolo/deploy-decision";
-import { ConfidenceScorer } from "@/components/ctyolo/confidence-scorer";
-import { TitleGenerator } from "@/components/ctyolo/title-generator";
-import { IncidentExcuse } from "@/components/ctyolo/incident-excuse";
-import { ReadinessCheck } from "@/components/ctyolo/readiness-check";
+import Link from "next/link";
+import { features } from "@/lib/copy";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Toolkit — CTYOLO",
-  description:
-    "Executive-grade vibecoding infrastructure for modern engineering leadership.",
+  description: "Instruments for the vibecoding leader.",
 };
 
 export default function ToolkitPage() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16">
-      <div className="mb-12 text-center">
-        <div className="mb-4 inline-block rounded-full border border-border bg-surface px-4 py-1.5 font-mono text-xs text-muted">
-          Production-first validation workflows
-        </div>
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          CTYOLO Toolkit
-        </h1>
-        <p className="mt-3 text-muted">
-          Executive-grade vibecoding infrastructure for modern engineering
-          leadership.
-        </p>
-      </div>
+    <div className="mx-auto max-w-2xl px-6 py-20">
+      <h1 className="mb-12 text-2xl font-bold tracking-tight text-foreground-bright sm:text-3xl">
+        Instruments
+      </h1>
 
-      <div className="space-y-6">
-        <DeployDecision />
-        <ConfidenceScorer />
-        <TitleGenerator />
-        <IncidentExcuse />
-        <ReadinessCheck />
-      </div>
+      <ul className="space-y-1 font-mono text-sm">
+        {features.map((tool) => (
+          <li key={tool.slug}>
+            <Link
+              href={`/toolkit/${tool.slug}`}
+              className="block border-b border-border py-4 text-foreground underline decoration-accent/50 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+            >
+              {tool.title}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

@@ -13,9 +13,9 @@ export function Banner() {
   }, []);
 
   return (
-    <div className="bg-foreground text-background">
-      <div className="mx-auto flex h-8 max-w-5xl items-center justify-center px-6">
-        <p className="font-mono text-xs tracking-wide">{message}</p>
+    <div className="border-b border-border bg-surface">
+      <div className="mx-auto flex h-8 max-w-4xl items-center justify-center px-6">
+        <p className="font-mono text-xs tracking-wide text-muted">{message}</p>
       </div>
     </div>
   );

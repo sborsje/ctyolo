@@ -20,22 +20,19 @@ export function ConfidenceScorer() {
   }
 
   function confidenceColor(score: number) {
-    if (score >= 80) return "text-success";
+    if (score >= 80) return "text-accent";
     if (score >= 60) return "text-warning";
-    return "text-red-500";
+    return "text-muted";
   }
 
   return (
-    <div className="rounded-xl border border-border bg-surface p-6">
-      <div className="mb-4 flex items-center gap-3">
-        <span className="text-2xl">📊</span>
-        <div>
-          <h3 className="font-semibold">Commit Confidence Scorer</h3>
-          <p className="text-sm text-muted">
-            Evaluate the production-readiness of any commit message.
-          </p>
-        </div>
-      </div>
+    <div className="border border-border p-6">
+      <h3 className="mb-4 font-semibold text-foreground-bright">
+        Commit Confidence Scorer
+      </h3>
+      <p className="mb-4 text-sm text-muted">
+        Evaluate the production-readiness of any commit message.
+      </p>
 
       <div className="space-y-3">
         <textarea
@@ -43,34 +40,34 @@ export function ConfidenceScorer() {
           onChange={(e) => setMessage(e.target.value)}
           placeholder="fix"
           rows={2}
-          className="w-full resize-none rounded-lg border border-border bg-background px-3 py-2 font-mono text-sm placeholder:text-muted/50 focus:border-foreground/30 focus:outline-none"
+          className="w-full resize-none border border-border bg-surface px-4 py-3 font-mono text-sm text-foreground placeholder:text-muted/40 focus:border-accent focus:outline-none"
         />
         <button
           onClick={handleScore}
           disabled={!message.trim()}
-          className="w-full rounded-lg bg-foreground px-4 py-2.5 text-sm font-medium text-background transition-colors hover:bg-foreground/90 disabled:opacity-40"
+          className="w-full border border-accent bg-accent/10 px-4 py-3 text-sm font-medium text-accent transition-colors hover:bg-accent/20 disabled:opacity-30"
         >
           Analyze Confidence
         </button>
       </div>
 
       {result && (
-        <div className="mt-4 animate-fade-in rounded-lg border border-border bg-background p-4">
+        <div className="mt-4 animate-fade-in border border-border bg-surface p-5">
           <div className="flex items-baseline justify-between">
-            <span className="font-mono text-xs text-muted">Confidence</span>
+            <span className="font-mono text-xs uppercase tracking-wider text-muted">Confidence</span>
             <span
-              className={`font-mono text-2xl font-bold ${confidenceColor(result.confidence)}`}
+              className={`font-mono text-3xl font-bold ${confidenceColor(result.confidence)}`}
             >
               {result.confidence}%
             </span>
           </div>
 
           {result.badges.length > 0 && (
-            <div className="mt-3 flex flex-wrap gap-1.5">
+            <div className="mt-4 flex flex-wrap gap-2">
               {result.badges.map((badge) => (
                 <span
                   key={badge}
-                  className="rounded-full bg-foreground/5 px-2.5 py-0.5 font-mono text-xs text-foreground"
+                  className="border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[11px] text-accent"
                 >
                   {badge}
                 </span>
@@ -78,10 +75,12 @@ export function ConfidenceScorer() {
             </div>
           )}
 
+          <div className="mt-4 border-t border-border" />
+
           <p className="mt-3 font-mono text-xs text-muted">
             Signals: {result.signals.join(", ")}
           </p>
-          <p className="mt-2 font-mono text-sm font-medium">
+          <p className="mt-2 font-mono text-sm font-medium text-foreground">
             {result.verdict}
           </p>
         </div>

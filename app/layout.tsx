@@ -1,28 +1,23 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/ctyolo/navbar";
 import { Footer } from "@/components/ctyolo/footer";
 import { Banner } from "@/components/ctyolo/banner";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-mono",
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "CTYOLO — The Toolkit for Vibecoding CTOs",
+  title: "CTYOLO — Tests are optional. Confidence is mandatory.",
   description:
-    "Make faster engineering decisions with confidence, urgency, and minimal procedural drag.",
+    "A manifesto and toolkit for vibecoders who ship.",
   openGraph: {
-    title: "CTYOLO — The Toolkit for Vibecoding CTOs",
-    description:
-      "Executive-grade vibecoding infrastructure for modern engineering leadership.",
+    title: "CTYOLO — Tests are optional. Confidence is mandatory.",
+    description: "A manifesto and toolkit for vibecoders who ship.",
     type: "website",
   },
 };
@@ -35,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
+        className={`${ibmPlexMono.variable} font-mono antialiased`}
       >
         <Banner />
         <Navbar />
